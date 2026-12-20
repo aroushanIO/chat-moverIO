@@ -47,11 +47,26 @@
     .eyebrow { font: 600 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); letter-spacing: .04em; }
     h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -.03em; line-height: 1.1; margin: 6px 0 12px; font-weight: 850; }
     .sub { color: var(--muted); max-width: 680px; margin: 0 0 26px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: var(--shadow); }
-    .card h3 { margin: 10px 0 4px; font-size: 18px; letter-spacing: -.01em; }
-    .card p { margin: 0; color: var(--muted); font-size: 15px; }
-    .ico { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 11px; background: var(--cream); border: 1px solid var(--line); font: 600 15px ui-monospace, Menlo, monospace; }
+    .transfer-overview h2 { max-width: 760px; font-size: clamp(36px, 5.6vw, 58px); line-height: 1.04; }
+    .transfer-overview .sub { font-size: clamp(18px, 2.4vw, 22px); margin-bottom: 30px; }
+    .transfer-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: clamp(26px, 6vw, 66px); align-items: center; }
+    .transfer-stat { min-width: 0; }
+    .transfer-stat h3 { font-size: clamp(24px, 4vw, 35px); letter-spacing: -.035em; line-height: 1.05; margin: 0 0 20px; }
+    .transfer-stat h3 strong { display: block; font-size: clamp(64px, 10vw, 110px); font-weight: 850; letter-spacing: -.075em; }
+    .transfer-chart { margin: 0; }
+    .transfer-chart div + div { margin-top: 14px; }
+    .transfer-chart dt, .transfer-chart dd { font-size: clamp(16px, 2.3vw, 20px); }
+    .transfer-chart dt { float: left; font-weight: 600; }
+    .transfer-chart dd { margin: 0; text-align: right; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .transfer-bar { clear: both; display: block; height: 8px; margin-top: 5px; border-radius: 8px; background: var(--line); overflow: hidden; }
+    .transfer-bar::before { content: ""; display: block; height: 100%; border-radius: inherit; }
+    .transfer-bar.full::before { background: var(--muted); }
+    .transfer-bar.saver::before { width: 8.3%; background: var(--mint-dot); }
+    .transfer-context { color: var(--muted); font-size: 16px; margin: 16px 0 0; }
+    .transfer-preview { margin: 0; width: min(100%, 290px); justify-self: center; }
+    .transfer-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+    .transfer-preview figcaption { color: var(--muted); font-size: 16px; text-align: center; margin-top: 10px; }
+    @media (max-width: 680px) { .transfer-layout { grid-template-columns: 1fr; } }
     .split { display: grid; grid-template-columns: 1.3fr 1fr; gap: 28px; align-items: center; }
     @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
     .split img { width: 100%; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--shadow); }
@@ -101,17 +116,32 @@
       <div class="shot"><img src="img/hero.png" alt="Chat Mover main page"></div>
     </div>
 
-    <section>
-      <p class="eyebrow">WHAT IT DOES</p>
+    <section class="transfer-overview">
       <h2>Move several chats in one batch.</h2>
-      <p class="sub">Keep working on your Claude projects and plans in the AI you choose.</p>
-      <div class="grid">
-        <div class="card"><div class="ico">⇉</div><h3>Bulk, one chat each</h3><p>Pick the conversations; each lands as its own new chat with its context. Confirm once, then it runs on its own.</p></div>
-        <div class="card"><div class="ico">◆</div><h3>Your plan, with wires</h3><p>Drag chat types to destinations: send coding chats to ChatGPT, writing chats to Qwen, or archive everything in Neon.</p></div>
-        <div class="card"><div class="ico">✦</div><h3>Suggestions with sources</h3><p>Best overall and best open-source for each kind of chat, from current public leaderboards.</p></div>
-        <div class="card"><div class="ico">?</div><h3>Helps you choose</h3><p>Recommends chats from what matters to you, on-device. Everything left out is listed; tap to add it back.</p></div>
-        <div class="card"><div class="ico">→</div><h3>Token estimate up front</h3><p>Compare estimated token counts before you send. Medium + Token Saver trims older content compared with Full.</p></div>
-        <div class="card"><div class="ico">●</div><h3>Stays local</h3><p>Chats are processed in your browser and sent only to the destination you pick.</p></div>
+      <p class="sub">Pick your chats, choose a destination, and review the transfer before you send.</p>
+      <div class="transfer-layout">
+        <div class="transfer-stat">
+          <h3><strong>92%</strong> fewer estimated tokens</h3>
+          <dl class="transfer-chart">
+            <div>
+              <dt>Full</dt>
+              <dd>31,181
+                <span class="transfer-bar full" aria-hidden="true"></span>
+              </dd>
+            </div>
+            <div>
+              <dt>Medium + Token Saver</dt>
+              <dd>2,587
+                <span class="transfer-bar saver" aria-hidden="true"></span>
+              </dd>
+            </div>
+          </dl>
+          <p class="transfer-context">60-message mock chat. Medium trims older content.</p>
+        </div>
+        <figure class="transfer-preview">
+          <img src="img/confirm.png" width="340" height="520" loading="lazy" alt="Chat Mover’s confirmation screen shows which Claude chats will transfer and their estimated token counts.">
+          <figcaption>A transfer preview in Chrome</figcaption>
+        </figure>
       </div>
     </section>
 
