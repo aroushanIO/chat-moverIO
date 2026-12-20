@@ -90,11 +90,10 @@
   <main class="wrap">
     <div class="hero">
       <h1>Bring your Claude conversations<br>to <span class="mark">your next AI.</span></h1>
-      <p class="lede">Move the Claude conversations you choose to ChatGPT, DeepSeek, open-source AIs or your own database. Each one becomes a new chat there, in one run.</p>
+      <p class="lede">Move the Claude conversations you choose to ChatGPT, DeepSeek, open-source AIs or your own database. Each one becomes a new chat there, in one run. Token Saver helps you move those chats using fewer tokens.</p>
       <div class="cta">
         <span class="btn primary soon" aria-disabled="true" title="Not on the Chrome Web Store yet">Chrome Web Store <span class="tag">Coming soon</span></span>
         <a class="btn" href="https://github.com/aroushanIO/chat-mover">View on GitHub</a>
-        <a class="btn" href="#research">The research behind it</a>
         <a class="btn" href="why-not-claude/">Why Not Claude</a>
       </div>
       <p class="early">Can't wait? <a href="chat-mover-extension.zip" download>Install the early version</a> (2-minute developer install).</p>
@@ -105,13 +104,13 @@
     <section>
       <p class="eyebrow">WHAT IT DOES</p>
       <h2>Move several chats in one batch.</h2>
-      <p class="sub">Built for the moment you want your Claude projects, research threads and plans to keep going somewhere else.</p>
+      <p class="sub">Keep working on your Claude projects and plans in the AI you choose.</p>
       <div class="grid">
         <div class="card"><div class="ico">⇉</div><h3>Bulk, one chat each</h3><p>Pick the conversations; each lands as its own new chat with its context. Confirm once, then it runs on its own.</p></div>
-        <div class="card"><div class="ico">◆</div><h3>Your plan, with wires</h3><p>Drag chat types to destinations: coding to ChatGPT, research to Qwen, everything archived in Neon, in one run.</p></div>
+        <div class="card"><div class="ico">◆</div><h3>Your plan, with wires</h3><p>Drag chat types to destinations: send coding chats to ChatGPT, writing chats to Qwen, or archive everything in Neon.</p></div>
         <div class="card"><div class="ico">✦</div><h3>Suggestions with sources</h3><p>Best overall and best open-source for each kind of chat, from current public leaderboards.</p></div>
         <div class="card"><div class="ico">?</div><h3>Helps you choose</h3><p>Recommends chats from what matters to you, on-device. Everything left out is listed; tap to add it back.</p></div>
-        <div class="card"><div class="ico">→</div><h3>Token estimate up front</h3><p>Chats, tokens before → after, and what's recommended, shown before anything is sent.</p></div>
+        <div class="card"><div class="ico">→</div><h3>Token estimate up front</h3><p>Compare estimated tokens before and after Token Saver, and review the selected chats before sending.</p></div>
         <div class="card"><div class="ico">●</div><h3>Stays local</h3><p>Chats are processed in your browser and sent only to the destination you pick.</p></div>
       </div>
     </section>
@@ -151,45 +150,6 @@
         </div>
         <img class="phone" src="img/popup.png" alt="Chat Mover popup">
       </div>
-    </section>
-
-    <section id="research">
-      <p class="eyebrow">RESEARCH</p>
-      <h2>Built on how agents talk to each other.</h2>
-      <p class="sub">Two of my preprints shaped how Chat Mover packs and sends context.</p>
-
-      <div class="paper">
-        <p class="eyebrow">PAPER 1 · PLAN ONCE, EXECUTE IN CODE</p>
-        <h3>From Learned Signals to Reusable Workflows in Multi-Agent Systems</h3>
-        <p class="cite">Abhishek Roushan · Zenodo preprint, Dec 2026 · <a href="https://doi.org/10.5281/zenodo.25174362">doi:10.5281/zenodo.25174362</a></p>
-        <p>A0 is a protocol where agents use an agreed dictionary of operations for compact commands. A model that planned once per instruction family and handed execution to A0:</p>
-        <div class="finding">
-          <div class="stat"><b>100 vs 79</b><span>correct of 100 inputs, vs direct English</span></div>
-          <div class="stat"><b>1,613 vs 9,296</b><span>provider-reported tokens</span></div>
-        </div>
-        <p class="note">The paper notes this comparison mixes deterministic execution with plan reuse; an equal-execution comparison is still needed.</p>
-        <ul class="used">
-          <li><b>Plan once:</b> a run or a whole plan is approved once, then every chat follows the same procedure.</li>
-          <li><b>Deterministic work in code:</b> reading, sorting, trimming, budgeting and routing cost no model tokens.</li>
-          <li><b>Compact encoding:</b> chats travel in a compact <code>U:</code> / <code>A:</code> format.</li>
-        </ul>
-      </div>
-
-      <div class="paper">
-        <p class="eyebrow">PAPER 2 · NEW PARTNERS DON'T SHARE YOUR SHORTHAND</p>
-        <h3>How Agents Learn Private Languages in Signaling Games</h3>
-        <p class="cite">Abhishek Roushan · Zenodo preprint, Dec 2026 · <a href="https://doi.org/10.5281/zenodo.25174346">doi:10.5281/zenodo.25174346</a></p>
-        <p>Agents learned to give meaning to arbitrary symbols from reward feedback. In populations of 100 agents, with 40 training partners:</p>
-        <div class="finding">
-          <div class="stat"><b>82.07%</b><span>familiar instructions, new partner inside the population</span></div>
-          <div class="stat"><b>1.76%</b><span>across independently trained populations</span></div>
-        </div>
-        <ul class="used">
-          <li><b>The dictionary travels with the message:</b> every compact message carries its legend, <code>U = me, A = Claude.</code></li>
-          <li><b>Ask the new partner first:</b> Chat Mover can ask the destination AI what it already knows matters to you, and builds on that.</li>
-        </ul>
-      </div>
-      <p class="note">Study results as reported in each paper's record. Token figures inside Chat Mover are estimates (about 4 characters per token).</p>
     </section>
 
     <section>
