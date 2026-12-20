@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Why researchers may want a second option when Claude limits their work.">
+  <meta name="color-scheme" content="light">
+  <title>Why Not Claude | Chat Mover</title>
+  <link rel="icon" href="../img/icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+  <style>
+    :root { color-scheme: light; --ink: #101726; --muted: #485465; --line: #dce3ec; --accent: #174db7; --mono: 'IBM Plex Mono', ui-monospace, monospace; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #fff; font: 400 17px/1.65 Geist, system-ui, sans-serif; }
+    a { color: var(--accent); text-underline-offset: .18em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
+    .bar { border-bottom: 1px solid var(--line); }
+    .bar .wrap { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-weight: 700; text-decoration: none; }
+    .brand img { width: 28px; height: 28px; }
+    .mono { font: 500 .82rem/1.5 var(--mono); }
+    .hero { padding-block: clamp(56px, 9vw, 110px) clamp(44px, 6vw, 76px); }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(3rem, 10vw, 7.25rem); line-height: .98; letter-spacing: -.085em; font-weight: 800; }
+    h2 { font-size: clamp(1.65rem, 4vw, 2.65rem); letter-spacing: -.055em; line-height: 1.1; }
+    h3 { font-size: 1.08rem; line-height: 1.35; }
+    .hero p { margin-top: 24px; max-width: 680px; color: var(--muted); font-size: clamp(1.1rem, 2.2vw, 1.4rem); }
+    .source { display: inline-block; margin-top: 16px; }
+    section { border-top: 1px solid var(--line); padding-block: clamp(30px, 5vw, 56px); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 25px; background: var(--line); border: 1px solid var(--line); }
+    .card { padding: clamp(18px, 3vw, 30px); background: #fff; }
+    .card p { margin-top: 9px; color: var(--muted); }
+    .screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 25px; }
+    figure { margin: 0; min-width: 0; }
+    figure a { display: block; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 7px; }
+    figcaption { margin-top: 8px; color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding-block: 25px; }
+    @media (max-width: 700px) { .wrap { width: calc(100% - 32px); } .grid, .screens { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../img/icon.png" width="28" height="28" alt="">Chat Mover</a>
+      <a class="mono" href="../">← Back to Chat Mover</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="hero">
+      <h1>Why Not Claude</h1>
+      <p>Anthropic is narrowing what public Claude models can do for LLM researchers while keeping those capabilities in its internal research models. If your work depends on a hosted assistant, keep a copy you can take elsewhere.</p>
+      <a class="mono source" href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Read Anthropic’s announcement ↗</a>
+    </header>
+    <section aria-labelledby="changes">
+      <h2 id="changes">What Anthropic disclosed</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>A safeguard changed answers without notice</h3>
+          <p>Anthropic says a safeguard introduced in June weakened some responses without notifying affected users. It says it later switched to a visible fallback to an older model.</p>
+        </article>
+        <article class="card">
+          <h3>The next Opus will block some pretraining work</h3>
+          <p>The announced blocks cover LLM pretraining data, tokenizers, architectures, optimizers, and scaling across model sizes. Claude apps will fall back to an earlier model. Anthropic expects some legitimate and unrelated work to be caught, and says most reinforcement learning and kernel work falls outside this initial set of blocks.</p>
+        </article>
+        <article class="card">
+          <h3>Public and internal models have different limits</h3>
+          <p>Since Fable 5.2, Anthropic has used training changes to slow public-model gains on pretraining methods, architectures, and kernels. Its stated target is to keep capabilities in this area near Opus 5.5. The company says its internal research models have no such limits and argues that frontier models could find some efficiency gains in hours that once took human researchers over a year.</p>
+        </article>
+        <article class="card">
+          <h3>Anthropic wants laws for frontier developers</h3>
+          <p>It backs laws that would apply to frontier developers, including itself, with possible 60–90 day waiting periods and authority for governments to block training runs or model releases.</p>
+        </article>
+      </div>
+    </section>
+    <section aria-labelledby="responses">
+      <h2 id="responses">The announcement and the response</h2>
+      <div class="screens">
+        <figure><a href="../img/why-not-claude/sam-announcement.webp"><img src="../img/why-not-claude/sam-announcement.webp" width="1180" height="940" loading="lazy" alt="Sam McCandlish announces next-Opus pretraining blocks and automatic fallback to an older Claude model."></a><figcaption class="mono">Sam McCandlish on the next Opus safeguards</figcaption></figure>
+        <figure><a href="../img/why-not-claude/edwin-clarification.webp"><img src="../img/why-not-claude/edwin-clarification.webp" width="1218" height="790" loading="lazy" alt="Edwin Arbus clarifies the scope of the new safeguards and says they do not target fine-tuning existing models."></a><figcaption class="mono">Edwin Arbus on fine-tuning and Opus 5.5</figcaption></figure>
+        <figure><a href="../img/why-not-claude/haleemah-safeguards.webp"><img src="../img/why-not-claude/haleemah-safeguards.webp" width="1194" height="924" loading="lazy" alt="Haleemah reacts to Anthropic’s disclosure about the June safeguard and shares screenshots of the blog post."></a><figcaption class="mono">Haleemah on the June safeguard</figcaption></figure>
+        <figure><a href="../img/why-not-claude/mark-open-research.webp"><img src="../img/why-not-claude/mark-open-research.webp" width="1188" height="760" loading="lazy" alt="Mark Kretschmann criticizes Anthropic’s approach and points to the openly published Transformer research."></a><figcaption class="mono">Mark Kretschmann on open research</figcaption></figure>
+        <figure><a href="../img/why-not-claude/mark-license-response.webp"><img src="../img/why-not-claude/mark-license-response.webp" width="1182" height="954" loading="lazy" alt="Mark Kretschmann describes the MIT plus No Claude license as a developer response to the announcement."></a><figcaption class="mono">Mark Kretschmann on the license response</figcaption></figure>
+        <figure><a href="../img/why-not-claude/mitnc-license.webp"><img src="../img/why-not-claude/mitnc-license.webp" width="902" height="607" loading="lazy" alt="Screenshot of the MIT plus No Claude license README and its explanation of why it was created."></a><figcaption class="mono"><a href="https://github.com/the-shop/mitnc">MIT + NO CLAUDE license README</a></figcaption></figure>
+      </div>
+    </section>
+    <section aria-labelledby="practical">
+      <h2 id="practical">Your data and usage costs</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Keep unpublished work under your control</h3>
+          <p>Anthropic describes limited employee access to consumer chats, with exceptions for feedback you share and policy enforcement. Model improvement also depends on your privacy settings. <a href="https://privacy.claude.com/en/articles/10458704-how-does-anthropic-protect-the-personal-data-of-claude-users">Chat access</a> · <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">Model improvement</a></p>
+        </article>
+        <article class="card">
+          <h3>Long agent runs can cost more</h3>
+          <p>Higher effort, long conversations, and tool calls consume more of your allowance. If you enable usage credits, work beyond your plan limit is billed separately. Auto-reload can buy more credits when the balance runs low. <a href="https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work">Usage limits</a> · <a href="https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans">Usage credits</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><a class="mono" href="../">← Back to Chat Mover</a></div></footer>
+</body>
+</html>

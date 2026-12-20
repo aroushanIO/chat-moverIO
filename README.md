@@ -148,3 +148,7 @@ Unit tests cover chat parsing (edit branches, artifacts), trimming, payloads, so
 ## Author
 
 **Abhishek Roushan** · [abhishekroushan.tech](https://abhishekroushan.tech) · [GitHub](https://github.com/aroushanIO)
+
+## License
+
+Chat Mover’s project-owned code and documentation use the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Third-party material, including the screenshots on the website, retains its original rights and terms. The license template comes from [the-shop/mitnc](https://github.com/the-shop/mitnc).
