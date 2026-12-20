@@ -3,9 +3,9 @@
 </p>
 
 <h1 align="center">Chat Mover</h1>
-<p align="center"><b>Move Claude chats in bulk.</b> Bring their context to another AI.</p>
+<p align="center"><b>Bulk Claude chat transfers.</b> Bring your Claude conversations to another AI.</p>
 <p align="center">
-  Transfer selected Claude conversations to ChatGPT, DeepSeek, or another AI service, or archive them in your database. Each AI transfer opens a new chat.
+  Move the Claude conversations you choose to ChatGPT, DeepSeek, open-source AIs or your own database, each as a new chat, in one run.
 </p>
 
 <p align="center">
@@ -28,10 +28,10 @@
 
 - **Moves chats in bulk.** Pick the conversations; each becomes its own new chat in the destination, with that conversation as context. One confirmation, then it runs on its own.
 - **Builds a plan.** Drag wires from chat types (Coding, Research, Writing…) to destinations. Coding to ChatGPT, research to Qwen, everything archived in Neon, all in one run.
-- **Offers routing presets.** Start with suggested destinations for each chat type and adjust them before running your plan.
+- **Suggests where things should go,** with sources: the best app overall and the best open-source app for each type of chat, from current public leaderboards.
 - **Helps you choose what to move.** It asks what matters to you, can ask the new AI what it already knows about you, and recommends chats using Chrome's on-device model. You see what's left out and can add anything back.
-- **Previews the transfer.** See the selected chats and estimated token counts before sending the transcripts.
-- **Processes chats in your browser.** Chat Mover caches parsed chats in Chrome and sends selected transcripts to the destination you choose. If enabled, the optional interests prompt contacts that destination before confirmation.
+- **Shows the token estimate up front.** Total chats and tokens, what will move, and tokens before → after, before anything is sent.
+- **Stays on your computer.** Chats are processed in your browser and sent only to the destination you pick. There is no Chat Mover server.
 
 <p align="center">
   <img src="docs/img/plan-board.png" width="720" alt="Plan board: chat types wired to destinations, with suggestions">
@@ -143,7 +143,7 @@ Unit tests cover chat parsing (edit branches, artifacts), trimming, payloads, so
 - Tested against mock pages; **live sites need checking**, especially the open-source chats, whose page layouts are matched with general rules. Each site's selectors are at the top of `extension/core.js` (`TARGETS`, `CLAUDE_PAGE`).
 - Reads claude.ai through its internal (non-public) endpoints, which can change. Claude's official export (Settings → Privacy → Export data) is the fallback.
 - Automating another site's chat box may conflict with that site's terms. Chat Mover runs only in your own signed-in browser, asks once per run, and paces itself.
-- Source: Claude only, for now. Tell me which platform you'd want to move from.
+- Source: Claude only, for now. Which platform would you like to move from?
 
 ## Author
 
