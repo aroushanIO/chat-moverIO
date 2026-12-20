@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Claude Chat Mover",
-  "version": "1.0.0",
-  "description": "Bulk Claude transfers: move the Claude chats you choose to ChatGPT, DeepSeek, open-source AIs or Neon, each as a new chat.",
+  "version": "1.0.1",
+  "description": "Move selected Claude chats to another AI, download transcripts, or archive them in Neon.",
   "action": {
     "default_title": "Claude Chat Mover",
     "default_icon": {

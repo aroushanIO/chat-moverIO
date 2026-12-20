@@ -777,7 +777,6 @@ async function runReplication(target, ids, opts) {
         leftOut--;
       }
       if (!answer.yes) {
-        if (preTab) chrome.windows.remove(preTab.windowId).catch(() => {});
         status('Cancelled. No chats were sent.', { kind: 'warn' });
         return;
       }
@@ -875,12 +874,18 @@ async function runReplication(target, ids, opts) {
     problems.push(/No tab with id|closed/i.test(e.message) ? 'It stopped because its window or tab was closed.' : e.message);
   } finally {
     agentWindow = state.run && state.run.windowId;
+    if (preTab && preTab.windowId !== agentWindow) {
+      await chrome.windows.remove(preTab.windowId).catch(() => {});
+    }
     state.run = null;
     $('runControls').hidden = true;
     setBusy(false);
     renderList();
   }
-  if (!items.length) return;
+  if (!items.length) {
+    if (problems.length) status(problems.slice(0, 6).join('\n'), { kind: 'warn' });
+    return;
+  }
 
   const run = await loadRun();
   const left = run ? run.remaining.length + (run.memoryPending ? 1 : 0) : 0;
@@ -1149,25 +1154,18 @@ function renderSuggest() {
   const box = $('suggestBox');
   box.textContent = '';
   const h = document.createElement('p');
-  h.innerHTML = '<b></b> · Best: <span class="pill2 best"></span> · Best open-source: <span class="pill2 open"></span>';
+  h.innerHTML = '<b></b> · Default: <span class="pill2 best"></span> · Alternative: <span class="pill2 open"></span>';
   h.querySelector('b').textContent = label;
   h.querySelector('.best').textContent = destLabel(s.best);
   h.querySelector('.open').textContent = destLabel(s.open);
   const why = document.createElement('p');
   why.className = 'why';
-  why.textContent = s.why + ' ';
-  if (s.src) {
-    const a = document.createElement('a');
-    a.href = s.src;
-    a.target = '_blank';
-    a.textContent = 'Source';
-    why.appendChild(a);
-  }
+  why.textContent = s.why;
   box.append(h, why);
   if (t !== 'overall') {
     const row = document.createElement('div');
     row.className = 'row tight';
-    for (const [kind, txt] of [['best', 'Use best'], ['open', 'Use open-source']]) {
+    for (const [kind, txt] of [['best', 'Use default'], ['open', 'Use alternative']]) {
       const b = document.createElement('button');
       b.className = 'act';
       b.textContent = txt;

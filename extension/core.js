@@ -569,25 +569,13 @@ export const PLAN_DESTS = ['chatgpt', 'deepseek', 'qwen', 'kimi', 'glm', 'mistra
 // What we suggest for each kind of chat, with where the ranking comes from.
 // Checked December 2026; rankings change, so each one links its source.
 export const SUGGESTIONS = {
-  overall: { best: 'chatgpt', open: 'kimi',
-    why: 'ChatGPT (GPT-6.3 Astra) is #1 on LMArena text, Dec 17 2026. Kimi K3 is the largest open-weight model.',
-    src: 'https://arena.ai/leaderboard/text' },
-  coding: { best: 'chatgpt', open: 'glm',
-    why: 'ChatGPT ranks highest of these apps on LMArena coding (Nov 22 2026). GLM 5.2 is #1 open-weight for coding on Kilo\'s ranking (SWE-bench Pro 62.1%); Kimi K3 leads the open front-end arena.',
-    src: 'https://arena.ai/leaderboard/text/coding' },
-  research: { best: 'chatgpt', open: 'qwen',
-    why: 'ChatGPT leads LMArena text overall. Qwen is a strong free open-weight option with Qwen Chat.',
-    src: 'https://arena.ai/leaderboard/text' },
-  writing: { best: 'chatgpt', open: 'kimi',
-    why: 'ChatGPT leads LMArena text overall. Kimi K3 is the largest open-weight model.',
-    src: 'https://arena.ai/leaderboard/text' },
-  work: { best: 'chatgpt', open: 'kimi',
-    why: 'ChatGPT leads LMArena text overall. Kimi K3 is the largest open-weight model.',
-    src: 'https://arena.ai/leaderboard/text' },
-  personal: { best: 'openwebui', open: 'openwebui',
-    why: 'Personal chats stay on your own computer with Open WebUI. Or archive them in Neon.',
-    src: '' },
-  other: { best: 'neon', open: 'neon', why: 'Keep everything else as an archive in your database.', src: '' },
+  overall: { best: 'chatgpt', open: 'kimi', why: 'Choose a default for a general batch.' },
+  coding: { best: 'chatgpt', open: 'glm', why: 'Route transcripts with code to a separate destination.' },
+  research: { best: 'chatgpt', open: 'qwen', why: 'Keep research conversations together.' },
+  writing: { best: 'chatgpt', open: 'kimi', why: 'Keep drafts and revisions together.' },
+  work: { best: 'chatgpt', open: 'kimi', why: 'Keep work conversations together.' },
+  personal: { best: 'openwebui', open: 'openwebui', why: 'Use an Open WebUI instance you control.' },
+  other: { best: 'neon', open: 'neon', why: 'Archive chats without opening a new AI conversation.' },
 };
 
 // Sorts a chat into a type by its title (counts 3x) and your own messages.

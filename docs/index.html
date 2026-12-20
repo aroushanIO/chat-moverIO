@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chat Mover · Bulk Claude transfers</title>
-  <meta name="description" content="Move the Claude conversations you choose to ChatGPT, DeepSeek, open-source AIs or your own database, each as a new chat, in one run.">
+  <meta name="description" content="Move selected Claude conversations to another AI, download transcripts, or archive them in Neon.">
   <link rel="icon" href="img/icon.png">
   <style>
     :root {
@@ -89,29 +89,28 @@
 
   <main class="wrap">
     <div class="hero">
-      <h1>Take your Claude work<br>to <span class="mark">your next AI.</span></h1>
-      <p class="lede">Move the Claude conversations you choose to ChatGPT, DeepSeek, open-source AIs or your own database. Each one becomes a new chat there, in one run.</p>
+      <h1>Move your Claude chats</h1>
+      <p class="lede">Open a new chat with your Claude transcript in another AI, save a local export, or archive conversations in Neon.</p>
       <div class="cta">
-        <span class="btn primary soon" aria-disabled="true" title="Not on the Chrome Web Store yet">Chrome Web Store <span class="tag">Coming soon</span></span>
-        <a class="btn" href="https://github.com/aroushanIO/chat-mover">View on GitHub</a>
+        
+        <a class="btn" href="https://github.com/aroushanIO/chat-mover-copy">View on GitHub</a>
         <a class="btn" href="#research">The research behind it</a>
       </div>
-      <p class="early">Can't wait? <a href="chat-mover-extension.zip" download>Install the early version</a> (2-minute developer install).</p>
+      <p class="early"><a href="chat-mover-extension.zip" download>Download the Chrome extension</a></p>
       <p class="safe"><i class="dot"></i> Free · runs in your browser · no Chat Mover server</p>
       <div class="shot"><img src="img/hero.png" alt="Chat Mover main page"></div>
     </div>
 
     <section>
       <p class="eyebrow">WHAT IT DOES</p>
-      <h2>Several valuable chats. One move.</h2>
-      <p class="sub">Built for the moment you want your Claude projects, research threads and plans to keep going somewhere else.</p>
+      <h2>Transfer, export, or archive</h2>
       <div class="grid">
         <div class="card"><div class="ico">⇉</div><h3>Bulk, one chat each</h3><p>Pick the conversations; each lands as its own new chat with its context. Confirm once, then it runs on its own.</p></div>
         <div class="card"><div class="ico">◆</div><h3>Your plan, with wires</h3><p>Drag chat types to destinations: coding to ChatGPT, research to Qwen, everything archived in Neon, in one run.</p></div>
-        <div class="card"><div class="ico">✦</div><h3>Suggestions with sources</h3><p>Best overall and best open-source for each kind of chat, from current public leaderboards.</p></div>
+        <div class="card"><div class="ico">✦</div><h3>Routing presets</h3><p>Start with a built-in plan and change any destination before running it.</p></div>
         <div class="card"><div class="ico">?</div><h3>Helps you choose</h3><p>Recommends chats from what matters to you, on-device. Everything left out is listed; tap to add it back.</p></div>
-        <div class="card"><div class="ico">→</div><h3>Cost up front</h3><p>Chats, tokens before → after, and what's recommended, shown before anything is sent.</p></div>
-        <div class="card"><div class="ico">●</div><h3>Stays local</h3><p>Chats are processed in your browser and sent only to the destination you pick.</p></div>
+        <div class="card"><div class="ico">→</div><h3>Transfer preview</h3><p>Review the selected chats and estimated tokens before sending the transcripts.</p></div>
+        <div class="card"><div class="ico">●</div><h3>Data handling</h3><p>Chat Mover caches parsed chats in Chrome. Transfers send selected transcripts to the chosen destination. The optional interests prompt can contact that destination before confirmation.</p></div>
       </div>
     </section>
 
@@ -120,15 +119,15 @@
       <div class="split">
         <img src="img/plan-board.png" alt="Plan board with wires from chat types to destinations">
         <div>
-          <h2>Wire it up. Or let it surprise you.</h2>
-          <p class="sub">Drag a chat type onto where it should go; tap a wire to remove it. Use <b>Best overall</b>, <b>Best open-source</b> or <b>Surprise me</b>, then <b>Sort my chats</b> to see counts and fix any chat's type before you run.</p>
+          <h2>Route chats by type</h2>
+          <p class="sub">Drag a chat type onto where it should go; tap a wire to remove it. Use <b>Default preset</b>, <b>Alternative preset</b> or <b>Randomize</b>, then <b>Sort my chats</b> to see counts and fix any chat's type before you run.</p>
         </div>
       </div>
     </section>
 
     <section>
       <p class="eyebrow">DESTINATIONS</p>
-      <h2>Eight AIs and a database.</h2>
+      <h2>Where chats can go</h2>
       <div class="dests">
         <span class="chip ink">ChatGPT</span><span class="chip ink">DeepSeek</span>
         <span class="chip">Qwen</span><span class="chip">Kimi</span><span class="chip">GLM</span><span class="chip">Le Chat</span><span class="chip">HuggingChat</span>
@@ -140,7 +139,7 @@
       <p class="eyebrow">HOW IT FEELS</p>
       <div class="split">
         <div>
-          <h2>Click the icon. That's it.</h2>
+          <h2>Run a transfer</h2>
           <ol class="steps">
             <li><span>Tell it what matters to you, once.</span></li>
             <li><span>Tap a destination, or <b>Run my plan</b>.</span></li>
@@ -153,51 +152,21 @@
     </section>
 
     <section id="research">
-      <p class="eyebrow">RESEARCH</p>
-      <h2>Built on how agents talk to each other.</h2>
-      <p class="sub">Two of my preprints shaped how Chat Mover packs and sends context.</p>
-
-      <div class="paper">
-        <p class="eyebrow">PAPER 1 · PLAN ONCE, EXECUTE IN CODE</p>
-        <h3>From Learned Signals to Reusable Workflows in Multi-Agent Systems</h3>
-        <p class="cite">Abhishek Roushan · Zenodo preprint, Dec 2026 · <a href="https://doi.org/10.5281/zenodo.25174362">doi:10.5281/zenodo.25174362</a></p>
-        <p>A0 is a protocol where agents use an agreed dictionary of operations for compact commands. A model that planned once per instruction family and handed execution to A0:</p>
-        <div class="finding">
-          <div class="stat"><b>100 vs 79</b><span>correct of 100 inputs, vs direct English</span></div>
-          <div class="stat"><b>1,613 vs 9,296</b><span>provider-reported tokens</span></div>
-        </div>
-        <p class="note">The paper notes this comparison mixes deterministic execution with plan reuse; an equal-execution comparison is still needed.</p>
-        <ul class="used">
-          <li><b>Plan once:</b> a run or a whole plan is approved once, then every chat follows the same procedure.</li>
-          <li><b>Deterministic work in code:</b> reading, sorting, trimming, budgeting and routing cost no model tokens.</li>
-          <li><b>Compact encoding:</b> chats travel in a compact <code>U:</code> / <code>A:</code> format.</li>
-        </ul>
-      </div>
-
-      <div class="paper">
-        <p class="eyebrow">PAPER 2 · NEW PARTNERS DON'T SHARE YOUR SHORTHAND</p>
-        <h3>How Agents Learn Private Languages in Signaling Games</h3>
-        <p class="cite">Abhishek Roushan · Zenodo preprint, Dec 2026 · <a href="https://doi.org/10.5281/zenodo.25174346">doi:10.5281/zenodo.25174346</a></p>
-        <p>Agents learned to give meaning to arbitrary symbols from reward feedback. In populations of 100 agents, with 40 training partners:</p>
-        <div class="finding">
-          <div class="stat"><b>82.07%</b><span>familiar instructions, new partner inside the population</span></div>
-          <div class="stat"><b>1.76%</b><span>across independently trained populations</span></div>
-        </div>
-        <ul class="used">
-          <li><b>The dictionary travels with the message:</b> every compact message carries its legend, <code>U = me, A = Claude.</code></li>
-          <li><b>Ask the new partner first:</b> Chat Mover can ask the destination AI what it already knows matters to you, and builds on that.</li>
-        </ul>
-      </div>
-      <p class="note">Study results as reported in each paper's record. Token figures inside Chat Mover are estimates (about 4 characters per token).</p>
+      <h2>Research behind Chat Mover</h2>
+      <p class="sub">Two preprints by Abhishek Roushan informed batch approval, routing in code, and the speaker legend that travels with compact transcripts.</p>
+      <ul>
+        <li><a href="https://doi.org/10.5281/zenodo.25174362">From Learned Signals to Reusable Workflows in Multi-Agent Systems</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.25174346">How Agents Learn Private Languages in Signaling Games</a></li>
+      </ul>
     </section>
 
     <section>
       <p class="eyebrow">INSTALL</p>
-      <h2>Coming soon to the Chrome Web Store.</h2>
-      <p class="sub">Until then, install the early version in two minutes.</p>
+      <h2>Install in Chrome</h2>
+      <p class="sub">Load the unpacked extension in Developer mode.</p>
       <p style="margin:0 0 18px; display:flex; gap:12px; flex-wrap:wrap">
-        <span class="btn primary soon" aria-disabled="true">Chrome Web Store <span class="tag">Coming soon</span></span>
-        <a class="btn" href="chat-mover-extension.zip" download>⬇ Download early version</a>
+        
+        <a class="btn" href="chat-mover-extension.zip" download>Download extension ZIP</a>
       </p>
       <ol class="steps">
         <li><span>Download the zip above and unzip it.</span></li>
@@ -205,14 +174,14 @@
         <li><span>Click <b>Load unpacked</b> and select the <code>chat-mover-extension</code> folder (the one with <code>manifest.json</code> inside).</span></li>
         <li><span>Pin the icon. Stay signed in to claude.ai and to the AI you're moving to.</span></li>
       </ol>
-      <p class="note" style="margin-top:18px">Each selected conversation becomes a new chat containing its context; native turns, branches, files and artifacts aren't recreated in the new app. Live sites are still being tested, especially the open-source chats.</p>
+      <p class="note" style="margin-top:18px">Each selected conversation becomes a new chat containing its context; native turns, branches, files and artifacts aren't recreated in the new app. Live compatibility is unverified. Try a small transfer first.</p>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
       <span>Chat Mover · by <a href="https://abhishekroushan.tech">Abhishek Roushan</a></span>
-      <span><a href="chat-mover-extension.zip" download>Early version</a> · <a href="https://github.com/aroushanIO/chat-mover">GitHub</a></span>
+      <span><a href="chat-mover-extension.zip" download>Early version</a> · <a href="https://github.com/aroushanIO/chat-mover-copy">GitHub</a></span>
     </div>
   </footer>
 </body>
