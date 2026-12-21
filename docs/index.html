@@ -36,8 +36,6 @@
     .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
     .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 12px; font-weight: 700; text-decoration: none; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); }
     .btn.primary { background: var(--ink); color: var(--ink-text); border-color: var(--ink); }
-    .btn.soon { cursor: default; opacity: .92; }
-    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--mark); color: #1b1712; letter-spacing: .02em; }
     .early { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
     .early a { color: var(--text); font-weight: 600; }
     .safe { margin-top: 16px; font-size: 14px; color: var(--muted); font-weight: 600; }
@@ -107,11 +105,11 @@
       <h1>Bring your Claude conversations<br>to <span class="mark">your next AI.</span></h1>
       <p class="lede">Move the Claude conversations you choose to ChatGPT, DeepSeek, open-source AIs or your own database. Each one becomes a new chat there, in one run. In a 60-message test chat, Medium + Token Saver used an estimated 2,587 tokens versus 31,181 in Full mode (92% fewer).</p>
       <div class="cta">
-        <span class="btn primary soon" aria-disabled="true" title="Not on the Chrome Web Store yet">Chrome Web Store <span class="tag">Coming soon</span></span>
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/Claude%20Chat%20Mover/hcgfhiemidogpbkmeldlifoglnhlafdj">Add to Chrome</a>
         <a class="btn" href="https://github.com/aroushanIO/chat-moverIO">View on GitHub</a>
         <a class="btn" href="why-not-claude/">Why Not Claude</a>
       </div>
-      <p class="early">Can't wait? <a href="chat-mover-extension.zip" download>Install the early version</a> (2-minute developer install).</p>
+      <p class="early"><a href="chat-mover-extension.zip" download>Download ZIP for manual installation</a></p>
       <p class="safe"><i class="dot"></i> Free · runs in your browser · no Chat Mover server</p>
       <div class="shot"><img src="img/hero.png" alt="Chat Mover main page"></div>
     </div>
@@ -184,12 +182,13 @@
 
     <section>
       <p class="eyebrow">INSTALL</p>
-      <h2>Coming soon to the Chrome Web Store.</h2>
-      <p class="sub">Until then, install the early version in two minutes.</p>
+      <h2>Install Chat Mover in Chrome.</h2>
+      <p class="sub">Install from the Chrome Web Store, then pin Chat Mover to your toolbar.</p>
       <p style="margin:0 0 18px; display:flex; gap:12px; flex-wrap:wrap">
-        <span class="btn primary soon" aria-disabled="true">Chrome Web Store <span class="tag">Coming soon</span></span>
-        <a class="btn" href="chat-mover-extension.zip" download>⬇ Download early version</a>
+        <a class="btn primary" href="https://chromewebstore.google.com/detail/Claude%20Chat%20Mover/hcgfhiemidogpbkmeldlifoglnhlafdj">Add to Chrome</a>
+        <a class="btn" href="chat-mover-extension.zip" download>Download ZIP</a>
       </p>
+      <p><strong>Manual installation</strong></p>
       <ol class="steps">
         <li><span>Download the zip above and unzip it.</span></li>
         <li><span>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b> (top right).</span></li>
@@ -203,7 +202,7 @@
   <footer>
     <div class="wrap">
       <span>Chat Mover · by <a href="https://abhishekroushan.tech">Abhishek Roushan</a></span>
-      <span><a href="chat-mover-extension.zip" download>Early version</a> · <a href="https://github.com/aroushanIO/chat-mover">GitHub</a></span>
+      <span><a href="https://chromewebstore.google.com/detail/Claude%20Chat%20Mover/hcgfhiemidogpbkmeldlifoglnhlafdj">Chrome Web Store</a> · <a href="https://github.com/aroushanIO/chat-mover">GitHub</a></span>
     </div>
   </footer>
 </body>
